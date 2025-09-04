@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How To Be Normal (?)</title>
+  <meta name="description" content="A playful, tongue‑in‑cheek website that 'teaches' people to be normal with games, quizzes, and goofy UI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #111735;
+      --text: #e7ecff;
+      --muted: #9fb3ff;
+      --brand: #7c9bff;
+      --accent: #50e3c2;
+      --danger: #ff7c9b;
+      --ok: #9bff7c;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+
+    [data-theme="light"]{ 
+      --bg:#f7f9ff; --card:#ffffff; --text:#0b1020; --muted:#5a6ea8; --brand:#4b6bff; --accent:#00c2a8; --danger:#ff4d7a; --ok:#2dbf71; --shadow:0 10px 30px rgba(28,37,74,.12);
+    }
+
+    * { box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      margin:0; font-family:Rubik, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 0%, rgba(124,155,255,.18), transparent),
+                  radial-gradient(1000px 600px at 100% 10%, rgba(80,227,194,.13), transparent), var(--bg);
+      color:var(--text);
+    }
+
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg), transparent 25%);
+      border-bottom:1px solid color-mix(in oklab, var(--muted), transparent 80%);
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:14px 20px;
+    }
+    .logo{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px; }
+    .logo-badge{
+      width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--accent)); display:grid; place-items:center; box-shadow:var(--shadow);
+      color:#fff; font-weight:900;
+    }
+    .spacer{ flex:1; }
+    button, .btn {
+      background:var(--brand); color:white; border:none; border-radius:16px; padding:10px 14px; font-weight:600; cursor:pointer; box-shadow:var(--shadow);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    button:hover, .btn:hover { transform: translateY(-1px); }
+    button:active, .btn:active { transform: translateY(0); box-shadow:none; }
+    .ghost{ background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--muted), transparent 65%); }
+
+    main{ max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
+
+    .hero{ display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center; margin:12px 0 34px; }
+    .hero h1{ font-size: clamp(28px, 4vw, 46px); line-height:1.1; margin:0; }
+    .hero p{ color:var(--muted); margin:10px 0 18px; }
+    .card{ background:linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 8%), color-mix(in oklab, var(--card), transparent 0%)); border:1px solid color-mix(in oklab, var(--muted), transparent 75%); border-radius: var(--radius); padding:18px; box-shadow:var(--shadow); }
+
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap:18px; }
+    .col-6{ grid-column: span 6; }
+    .col-4{ grid-column: span 4; }
+    .col-8{ grid-column: span 8; }
+    .col-12{ grid-column: 1 / -1; }
+    @media (max-width: 900px){ .hero{ grid-template-columns:1fr; } .col-6, .col-4, .col-8{ grid-column: 1 / -1; } }
+
+    .meter { display:grid; grid-template-columns: 1fr auto; gap:16px; align-items:center; }
+    .meter .big{ font-size:40px; }
+    .range{ width:100%; }
+    .tips{ display:flex; gap:10px; flex-wrap:wrap; }
+    .chip{ padding:8px 12px; border-radius:999px; border:1px dashed color-mix(in oklab, var(--muted), transparent 55%); color:var(--muted); font-size:14px; }
+
+    .game-eyes{ position:relative; height:200px; display:grid; place-items:center; overflow:hidden; border-radius:16px; }
+    .eye{ position:absolute; width:52px; height:52px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow: var(--shadow); }
+    .pupil{ width:18px; height:18px; background:#000; border-radius:50%; }
+
+    .simulator{ display:grid; gap:10px; }
+    .lines{ min-height:80px; padding:12px; border-radius:14px; background: color-mix(in oklab, var(--card), transparent 12%); border:1px solid color-mix(in oklab, var(--muted), transparent 70%); }
+    .bar{ height:10px; background:color-mix(in oklab, var(--muted), transparent 80%); border-radius:999px; overflow:hidden; }
+    .bar > span{ display:block; height:100%; width:40%; background: linear-gradient(90deg, var(--danger), var(--accent)); transition:width .3s ease; }
+
+    .quiz{ display:grid; gap:8px; }
+    .quiz .q{ font-weight:600; }
+    .quiz button{ justify-self:start; }
+
+    footer{ text-align:center; color:var(--muted); padding:36px 0 12px; }
+
+    /* Certificate */
+    dialog{ border:none; background:var(--card); color:var(--text); border-radius:18px; padding:0; width:min(640px, 92vw); box-shadow: var(--shadow); }
+    .modal-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid color-mix(in oklab, var(--muted), transparent 75%); }
+    .modal-body{ padding:16px; }
+    .certificate{ aspect-ratio: 4/3; background: #fff; color:#111; border-radius:16px; padding:24px; display:grid; place-items:center; position:relative; overflow:hidden; }
+    .certificate h3{ margin:0; font-size:26px; }
+    .seal{ position:absolute; right:24px; bottom:24px; background: radial-gradient(circle at 35% 35%, #ffd16a, #ff9c2b); color:#3b2600; padding:16px 14px; border-radius:50%; font-weight:800; transform: rotate(-12deg); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .frill{ position:absolute; inset:-60px; background: conic-gradient(from 0deg, #ffd16a, #ff9c2b, #ffd16a); --webkit-mask: radial-gradient(closest-side, transparent 58%, #0000 0) 50% 50%/ 16px 16px repeat; opacity:.16; }
+
+    /* Floating confetti canvas */
+    #confetti { position:fixed; inset:0; pointer-events:none; z-index:50; }
+
+    /* Tooltip */
+    .tip { position:relative; cursor:help; }
+    .tip:hover::after{ content: attr(data-tip); position:absolute; bottom:120%; left:50%; transform:translateX(-50%); background:#000; color:#fff; padding:6px 8px; font-size:12px; border-radius:8px; white-space:nowrap; }
+
+    a.inline { color:var(--brand); text-decoration:none; border-bottom:1px dashed color-mix(in oklab, var(--brand), transparent 40%); }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <header>
+    <div class="nav">
+      <div class="logo"><div class="logo-badge">N</div> How To Be Normal (?)</div>
+      <div class="spacer"></div>
+      <button id="themeToggle" class="ghost" aria-label="Toggle theme">🌗 Theme</button>
+      <button id="shareBtn" class="ghost" aria-label="Share this">🔗 Share</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <div>
+        <h1>Welcome to the <span class="tip" data-tip="whatever that means">Normal</span> Academy</h1>
+        <p>
+          A totally serious institute where we learn to blend in, vibe politely, and master the ancient art of small talk. (JK—<strong>there’s no such thing as normal</strong> and that’s the point.) Play with the toys below.
+        </p>
+        <div class="tips">
+          <span class="chip">No frameworks</span>
+          <span class="chip">Single HTML file</span>
+          <span class="chip">Keyboard-friendly</span>
+          <span class="chip">Light/Dark</span>
+          <span class="chip">Easter eggs 🥚</span>
+        </div>
+      </div>
+      <div class="card" aria-label="Normal-o-meter" style="align-self:stretch; display:grid; align-content:center; gap:14px;">
+        <div class="meter">
+          <div class="big" id="normalEmoji">🦄</div>
+          <input id="normalRange" class="range" type="range" min="0" max="100" value="42" aria-label="Normal level" />
+        </div>
+        <div id="normalLabel" style="font-weight:700">Chaotically Charming</div>
+        <div id="normalAdvice" style="color:var(--muted)">Compliment someone’s socks. Instant connection.</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Small Talk Simulator -->
+      <div class="card col-6">
+        <h2 style="margin:0 0 8px">Small Talk Simulator</h2>
+        <div class="simulator">
+          <div class="lines" id="talkBox" aria-live="polite"></div>
+          <div class="bar" aria-label="Awkwardness meter"><span id="awk"></span></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <button data-line>Weather?</button>
+            <button data-line>Work/school?</button>
+            <button data-line>Weekend plans?</button>
+            <button data-line>Pet story</button>
+            <button data-line>Random fun fact</button>
+            <button id="resetTalk" class="ghost">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eye Contact Game -->
+      <div class="card col-6">
+        <h2 style="margin:0 0 8px">Eye Contact (mini‑game)</h2>
+        <p style="color:var(--muted); margin-top:0">Click the pupil to hold eye contact. Keep it for <strong>5 seconds</strong> without losing it!</p>
+        <div class="game-eyes" id="eyeGame">
+          <div class="eye" style="left:20%; top:40%"><div class="pupil"></div></div>
+          <div class="eye" style="left:65%; top:30%"><div class="pupil"></div></div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center">
+          <div id="eyeStatus" style="font-weight:700">Ready 👀</div>
+          <div class="bar" style="flex:1"><span id="focusBar" style="width:0%"></span></div>
+          <button id="eyeReset" class="ghost">Restart</button>
+        </div>
+      </div>
+
+      <!-- Outfit Randomizer -->
+      <div class="card col-4">
+        <h2 style="margin:0 0 8px">Blend‑In Outfit</h2>
+        <p style="color:var(--muted); margin-top:0">Press to generate a norm‑core outfit.</p>
+        <div id="fit" style="font-size:28px; min-height:48px">👖👟🧥</div>
+        <button id="fitBtn">Randomize Fit</button>
+      </div>
+
+      <!-- Social Rules Quiz -->
+      <div class="card col-8">
+        <h2 style="margin:0 0 8px">Group Chat Etiquette Quiz</h2>
+        <div class="quiz" id="quiz"></div>
+        <div style="display:flex; gap:10px; align-items:center; margin-top:8px">
+          <div id="quizScore" style="font-weight:700">Score: 0/0</div>
+          <button id="retryQuiz" class="ghost">Try Again</button>
+        </div>
+      </div>
+
+      <!-- Certificate -->
+      <div class="card col-12">
+        <h2 style="margin:0 0 8px">Claim Your Normal™ Certificate</h2>
+        <p style="color:var(--muted); margin-top:0">Type your name and get a very official document.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+          <input id="certName" placeholder="Your name" style="padding:10px 12px; border-radius:12px; border:1px solid color-mix(in oklab, var(--muted), transparent 70%); background:transparent; color:var(--text)"/>
+          <button id="openCert">Generate</button>
+          <span style="color:var(--muted)">Pro‑tip: Press ↑ ↑ ↓ ↓ ← → ← → B A</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Crafted with ♥ for humans. Reminder: <em>normal is made up</em>—be kind, be you.
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <dialog id="certModal">
+    <div class="modal-head">
+      <strong>Your Certificate</strong>
+      <button id="closeCert" class="ghost">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="certificate" id="certArea" aria-label="Certificate preview">
+        <div class="frill"></div>
+        <div style="text-align:center">
+          <h3>Certificate of Extraordinary Normalcy</h3>
+          <p>This certifies that</p>
+          <h2 id="certWho" style="margin:.2em 0">You</h2>
+          <p>has mastered the delicate balance of blending in and standing out.</p>
+          <p style="opacity:.7">Issued on <span id="certDate"></span> by The Normal Academy</p>
+        </div>
+        <div class="seal">Totally\nOfficial</div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px">
+        <button id="printCert" class="ghost">Print / Save</button>
+        <button id="party" class="btn">Celebrate 🎉</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', ()=>{
+      const cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', cur);
+      localStorage.setItem('theme', cur);
+    });
+
+    // Share button
+    document.getElementById('shareBtn').addEventListener('click', async ()=>{
+      const data = { title: 'How To Be Normal (?)', url: location.href };
+      try {
+        if(navigator.share){ await navigator.share(data); }
+        else { await navigator.clipboard.writeText(location.href); alert('Link copied!'); }
+      } catch(e){ /* cancelled */ }
+    });
+
+    // Normal-o-meter
+    const range = document.getElementById('normalRange');
+    const emoji = document.getElementById('normalEmoji');
+    const label = document.getElementById('normalLabel');
+    const advice = document.getElementById('normalAdvice');
+    const states = [
+      {e:'🫨', t:'Walking Chaos', a:'Tell a wild but true story.'},
+      {e:'🦄', t:'Chaotically Charming', a:'Compliment someone’s socks. Instant connection.'},
+      {e:'🙂', t:'Approachably Quirky', a:'Ask a question and really listen.'},
+      {e:'🧍', t:'Blend‑In Pro', a:'Say "hey" in the group chat once in a while.'},
+      {e:'🪑', t:'Background Furniture', a:'Emoji react to show presence.'}
+    ];
+    function updateMeter(v){
+      const i = Math.min(states.length-1, Math.floor(v / (100 / states.length)));
+      emoji.textContent = states[i].e; label.textContent = states[i].t; advice.textContent = states[i].a;
+    }
+    updateMeter(range.value);
+    range.addEventListener('input', e=> updateMeter(+e.target.value));
+
+    // Small Talk Simulator
+    const talkBox = document.getElementById('talkBox');
+    const awk = document.getElementById('awk');
+    const lines = {
+      'Weather?': ["Wild clouds today, right?", "I pretend to be a meteorologist on weekends."],
+      'Work/school?': ["What’s been the most fun thing you did this week?"],
+      'Weekend plans?': ["Any tiny adventures coming up?"],
+      'Pet story': ["My neighbor’s cat thinks it pays rent."],
+      'Random fun fact': ["Bananas are berries but strawberries aren’t. Brain = melted."],
+    }
+    let awkwardness = 50; let talkCount = 0;
+    const buttons = document.querySelectorAll('button[data-line]');
+    function renderTalk(text){
+      talkBox.innerHTML += `<div>🗣️ ${text}</div>`;
+      talkBox.scrollTop = talkBox.scrollHeight;
+    }
+    buttons.forEach(b=> b.addEventListener('click', ()=>{
+      const opts = lines[b.textContent.trim()] || ["Nice weather we’re not having!"];
+      const pick = opts[Math.floor(Math.random()*opts.length)];
+      renderTalk(pick);
+      talkCount++;
+      awkwardness = Math.max(5, awkwardness - 8);
+      awk.style.width = (100 - awkwardness) + '%';
+    }));
+    document.getElementById('resetTalk').addEventListener('click', ()=>{ talkBox.textContent=''; awkwardness=50; awk.style.width='40%'; talkCount=0; });
+
+    // Eye Contact mini-game
+    const eyeGame = document.getElementById('eyeGame');
+    const eyeStatus = document.getElementById('eyeStatus');
+    const focusBar = document.getElementById('focusBar');
+    const eyeReset = document.getElementById('eyeReset');
+    let focusing = false; let focusTime = 0; let lastT = 0; let won = false;
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+    function moveEyes(){
+      eyeGame.querySelectorAll('.eye').forEach(el=>{
+        el.style.left = rand(10, 80) + '%';
+        el.style.top = rand(15, 75) + '%';
+      });
+    }
+    moveEyes();
+    setInterval(moveEyes, 1200);
+
+    eyeGame.addEventListener('mousedown', e=>{
+      if(e.target.classList.contains('pupil')){ focusing = true; eyeStatus.textContent='Holding…'; }
+    });
+    window.addEventListener('mouseup', ()=>{ focusing=false; if(!won) eyeStatus.textContent='Oops! Try again'; });
+
+    function tick(ts){
+      if(!lastT) lastT = ts; const dt = (ts - lastT) / 1000; lastT = ts;
+      if(focusing && !won){ focusTime += dt; focusBar.style.width = Math.min(100, focusTime/5*100) + '%'; }
+      else { focusTime = Math.max(0, focusTime - dt*1.5); focusBar.style.width = Math.max(0, focusTime/5*100) + '%'; }
+      if(focusTime >= 5 && !won){ won=true; eyeStatus.textContent='You did it! 🎯'; confetti(180); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    eyeReset.addEventListener('click', ()=>{ focusing=false; focusTime=0; won=false; eyeStatus.textContent='Ready 👀'; focusBar.style.width='0%'; });
+
+    // Outfit randomizer
+    const fits = {
+      tops:['🧥 bomber','🧶 cardigan','👕 tee','👔 shirt','🧢 cap','🧥 denim jacket'],
+      bottoms:['👖 jeans','🩳 shorts','🫠 beige chinos','🖤 black trousers'],
+      shoes:['👟 sneakers','🥾 boots','🥿 loafers','🩴 sandals (controversial)'],
+      bonus:['🎧 headphones','🎒 backpack','🕶️ sunglasses','🧃 juice box','📚 book']
+    };
+    const fit = document.getElementById('fit');
+    document.getElementById('fitBtn').addEventListener('click', ()=>{
+      const pick = k=> fits[k][Math.floor(Math.random()*fits[k].length)];
+      fit.textContent = [pick('tops'), pick('bottoms'), pick('shoes'), Math.random()>0.5? pick('bonus'):'' ].filter(Boolean).join('  ·  ');
+    });
+
+    // Quiz
+    const quizData = [
+      {q:'It\'s 2am. Group chat is quiet. You…', a:[{t:'Send 42 memes', ok:false}, {t:'Type and delete 7 times then go to sleep', ok:true}, {t:'@everyone HELLO', ok:false}]},
+      {q:'Friend shares good news. You…', a:[{t:'React with 🎉 and say congrats', ok:true}, {t:'Change the topic immediately', ok:false}, {t:'Ask 17 follow‑up questions at once', ok:false}]},
+      {q:'Someone says “We should hang out sometime.” You…', a:[{t:'Say a specific time/place', ok:true}, {t:'Disappear for 3 months', ok:false}, {t:'Reply "Who is this?"', ok:false}]}
+    ];
+    const quizWrap = document.getElementById('quiz');
+    let score=0; let total=quizData.length; let idx=0;
+    function renderQ(){
+      const item = quizData[idx];
+      quizWrap.innerHTML = `<div class="q">${idx+1}. ${item.q}</div>` + item.a.map((o,i)=>`<button class="ghost" data-a="${i}">${o.t}</button>`).join('');
+      document.getElementById('quizScore').textContent = `Score: ${score}/${total}`;
+    }
+    quizWrap.addEventListener('click', e=>{
+      if(e.target.matches('button[data-a]')){
+        const sel = +e.target.dataset.a; const correct = quizData[idx].a[sel].ok;
+        if(correct){ score++; e.target.style.background = 'var(--ok)'; e.target.style.color = '#113'; confetti(40); }
+        else{ e.target.style.background = 'var(--danger)'; }
+        idx++;
+        setTimeout(()=>{
+          if(idx<total) renderQ(); else { quizWrap.innerHTML = `<div class="q">Done! Final score: ${score}/${total}</div>`; if(score===total) confetti(200); }
+          document.getElementById('quizScore').textContent = `Score: ${score}/${total}`;
+        }, 450);
+      }
+    });
+    document.getElementById('retryQuiz').addEventListener('click', ()=>{ score=0; idx=0; renderQ(); });
+    renderQ();
+
+    // Certificate modal
+    const certModal = document.getElementById('certModal');
+    const openCert = document.getElementById('openCert');
+    const closeCert = document.getElementById('closeCert');
+    const certWho = document.getElementById('certWho');
+    const certDate = document.getElementById('certDate');
+    const certName = document.getElementById('certName');
+    const printCert = document.getElementById('printCert');
+    const party = document.getElementById('party');
+    openCert.addEventListener('click', ()=>{
+      certWho.textContent = certName.value.trim() || 'You';
+      certDate.textContent = new Date().toLocaleDateString();
+      certModal.showModal();
+    });
+    closeCert.addEventListener('click', ()=> certModal.close());
+    printCert.addEventListener('click', ()=> window.print());
+    party.addEventListener('click', ()=> confetti(300));
+
+    // Konami code Easter egg → replace title + hero text
+    const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let steps = 0;
+    window.addEventListener('keydown', (e)=>{
+      const key = e.key.length===1 ? e.key.toLowerCase() : e.key; 
+      if(key === seq[steps]){ steps++; if(steps===seq.length){ document.querySelector('h1').innerHTML = 'Spoiler: <em>There is no normal.</em>'; confetti(500); steps=0; } }
+      else { steps=0; }
+    });
+
+    // Confetti (tiny canvas particles)
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W=innerWidth, H=innerHeight; canvas.width=W; canvas.height=H;
+    addEventListener('resize', ()=>{ W=innerWidth; H=innerHeight; canvas.width=W; canvas.height=H; });
+    const parts = [];
+    function confetti(n=100){
+      for(let i=0;i<n;i++){
+        parts.push({ x: Math.random()*W, y: -10, r: 4+Math.random()*6, vx: -1+Math.random()*2, vy: 2+Math.random()*3, rot: Math.random()*6.28, vr: -0.1+Math.random()*0.2, life: 80+Math.random()*60 });
+      }
+    }
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=parts.length-1;i>=0;i--){
+        const p=parts[i];
+        p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.rot+=p.vr; p.life--; if(p.life<=0 || p.y>H+20) parts.splice(i,1);
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = `hsl(${(p.x+p.y)%360} 90% 60%)`; // auto‑varied hue
+        ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // Accessibility: keyboard focus style
+    const style = document.createElement('style');
+    style.textContent = `:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:12px }`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
